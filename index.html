@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f2">
+    <meta
+      name="description"
+      content="Formulario de datos para elaborar contratos de comodato o arrendamiento con Abismo."
+    >
+    <title>Datos para contrato | Abismo</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <img class="brand-mark" src="./Abismo.png" alt="Abismo">
+        <p class="header-caption">
+          Datos para la elaboración de un contrato de comodato o arrendamiento
+        </p>
+      </header>
+
+      <section class="form-section" aria-labelledby="form-title">
+        <div class="section-intro">
+          <p class="eyebrow">Información del receptor</p>
+          <h1 id="form-title">Datos para tu contrato</h1>
+          <p class="intro-copy">
+            Completa tus datos tal como deben aparecer en el contrato.
+            Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.
+          </p>
+        </div>
+
+        <form id="client-form" novalidate>
+          <div class="field">
+            <label for="receptor_nombre">Nombre completo de quien firma <span aria-hidden="true">*</span></label>
+            <input
+              id="receptor_nombre"
+              name="receptor_nombre"
+              type="text"
+              autocomplete="name"
+              required
+              aria-describedby="error-receptor_nombre"
+            >
+            <p class="field-error" id="error-receptor_nombre" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="receptor_tipo_persona">Tipo de persona <span aria-hidden="true">*</span></label>
+            <select
+              id="receptor_tipo_persona"
+              name="receptor_tipo_persona"
+              required
+              aria-describedby="error-receptor_tipo_persona"
+            >
+              <option value="física" selected>Persona física — a título personal</option>
+              <option value="moral">Persona moral — empresa o productora</option>
+            </select>
+            <p class="field-error" id="error-receptor_tipo_persona" aria-live="polite"></p>
+          </div>
+
+          <div class="field" id="representation-field">
+            <label for="receptor_representacion">Representación <span aria-hidden="true">*</span></label>
+            <select
+              id="receptor_representacion"
+              name="receptor_representacion"
+              aria-describedby="representation-hint error-receptor_representacion"
+            >
+              <option value="por su propio derecho" selected>por su propio derecho</option>
+              <option value="custom">Otra representación</option>
+            </select>
+            <p class="field-hint" id="representation-hint">
+              Elige cómo debe aparecer la representación en el contrato.
+            </p>
+            <input
+              class="conditional-field"
+              id="representation-custom"
+              type="text"
+              autocomplete="organization"
+              placeholder="Escribe la representación"
+              aria-label="Escribe la representación"
+              aria-describedby="error-receptor_representacion"
+              hidden
+            >
+            <input
+              class="conditional-field"
+              id="representation-company"
+              type="text"
+              autocomplete="organization"
+              placeholder="Nombre de la empresa o productora"
+              aria-label="Nombre de la empresa o productora"
+              aria-describedby="representation-hint error-receptor_representacion"
+              hidden
+            >
+            <p class="field-error" id="error-receptor_representacion" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="receptor_id_tipo">Identificación oficial <span aria-hidden="true">*</span></label>
+            <select
+              id="receptor_id_tipo"
+              name="receptor_id_tipo"
+              required
+              aria-describedby="error-receptor_id_tipo"
+            >
+              <option value="INE">INE</option>
+              <option value="Pasaporte">Pasaporte</option>
+              <option value="Licencia de manejo">Licencia de manejo</option>
+            </select>
+            <p class="field-error" id="error-receptor_id_tipo" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="receptor_id_numero">Número o clave de identificación <span aria-hidden="true">*</span></label>
+            <input
+              id="receptor_id_numero"
+              name="receptor_id_numero"
+              type="text"
+              autocomplete="off"
+              required
+              aria-describedby="error-receptor_id_numero"
+            >
+            <p class="field-error" id="error-receptor_id_numero" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="receptor_domicilio">Domicilio completo <span aria-hidden="true">*</span></label>
+            <textarea
+              id="receptor_domicilio"
+              name="receptor_domicilio"
+              rows="3"
+              autocomplete="street-address"
+              placeholder="Calle, número, colonia, ciudad, estado y C.P."
+              required
+              aria-describedby="error-receptor_domicilio"
+            ></textarea>
+            <p class="field-error" id="error-receptor_domicilio" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="receptor_correo">Correo electrónico <span aria-hidden="true">*</span></label>
+            <input
+              id="receptor_correo"
+              name="receptor_correo"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-describedby="error-receptor_correo"
+            >
+            <p class="field-error" id="error-receptor_correo" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="receptor_telefono">Teléfono / WhatsApp <span aria-hidden="true">*</span></label>
+            <input
+              id="receptor_telefono"
+              name="receptor_telefono"
+              type="tel"
+              autocomplete="tel"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="10 dígitos"
+              required
+              aria-describedby="phone-hint error-receptor_telefono"
+            >
+            <p class="field-hint" id="phone-hint">Escribe tu número a 10 dígitos, sin espacios ni lada internacional.</p>
+            <p class="field-error" id="error-receptor_telefono" aria-live="polite"></p>
+          </div>
+
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">No llenar este campo</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p class="privacy-notice">
+            La información proporcionada se utilizará exclusivamente para la redacción
+            del contrato con la marca Abismo y no será compartida con terceros.
+          </p>
+
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="submit-button" id="submit-button" type="submit">
+            Enviar datos
+          </button>
+        </form>
+
+        <section class="confirmation" id="confirmation" aria-labelledby="confirmation-title" tabindex="-1" hidden>
+          <p class="eyebrow">Envío completado</p>
+          <h2 id="confirmation-title">Datos recibidos correctamente</h2>
+          <p>La información fue recibida. Ya puedes cerrar esta ventana.</p>
+        </section>
+      </section>
+
+      <footer class="site-footer">
+        <span>ABISMO</span>
+        <span>Diseño de vestuario</span>
+      </footer>
+    </main>
+  </body>
+</html>
