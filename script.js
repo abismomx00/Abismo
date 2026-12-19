@@ -20,6 +20,9 @@ const requiredFields = [
   "receptor_domicilio",
   "receptor_correo",
   "receptor_telefono",
+  "proyecto_nombre",
+  "proyecto_descripcion",
+  "fechas_solicitadas",
 ];
 
 function updateRepresentationFields() {
@@ -147,6 +150,9 @@ function createPayload() {
     receptor_domicilio: valueOf("receptor_domicilio"),
     receptor_correo: valueOf("receptor_correo"),
     receptor_telefono: document.querySelector("#receptor_telefono").value.replace(/\D/g, ""),
+    proyecto_nombre: valueOf("proyecto_nombre"),
+    proyecto_descripcion: valueOf("proyecto_descripcion"),
+    fechas_solicitadas: valueOf("fechas_solicitadas"),
     fecha_envio: new Date().toISOString(),
     action: "submit",
     acepto_politicas: policiesCheckbox.checked,

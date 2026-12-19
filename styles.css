@@ -109,7 +109,7 @@ label span {
   color: var(--muted);
 }
 
-input,
+input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   display: block;
@@ -127,6 +127,7 @@ textarea {
 
 textarea {
   min-height: 92px;
+  line-height: 1.5;
   resize: vertical;
 }
 
@@ -169,6 +170,23 @@ button:focus-visible {
 
 .field.conditional-field:not([hidden]) {
   margin-top: 0;
+}
+
+.form-subsection {
+  display: grid;
+  gap: 23px;
+  margin-top: 6px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.form-subsection .subsection-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 5vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .privacy-notice {
@@ -225,15 +243,16 @@ button:focus-visible {
 .policies-checkbox-row {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: 10px;
 }
 
 .policies-checkbox-row input[type="checkbox"] {
-  flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  min-height: 18px;
-  margin: 2px 0 0;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  margin: 3px 0 0;
   padding: 0;
   accent-color: var(--ink);
   cursor: pointer;
@@ -368,7 +387,8 @@ button:focus-visible {
     margin-bottom: 38px;
   }
 
-  form {
+  form,
+  .form-subsection {
     gap: 25px;
   }
 

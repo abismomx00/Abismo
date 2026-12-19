@@ -9,8 +9,8 @@
       content="Formulario de datos para elaborar contratos de comodato o arrendamiento con Abismo."
     >
     <title>Datos para contrato | Abismo</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=3">
+    <script src="./script.js?v=3" defer></script>
   </head>
   <body>
     <main class="page-shell">
@@ -166,6 +166,50 @@
             >
             <p class="field-hint" id="phone-hint">Escribe tu número a 10 dígitos, sin espacios ni lada internacional.</p>
             <p class="field-error" id="error-receptor_telefono" aria-live="polite"></p>
+          </div>
+
+          <div class="form-subsection" aria-labelledby="project-section-title">
+            <h2 class="subsection-title" id="project-section-title">Datos del proyecto</h2>
+
+            <div class="field">
+              <label for="proyecto_nombre">Nombre del proyecto <span aria-hidden="true">*</span></label>
+              <input
+                id="proyecto_nombre"
+                name="proyecto_nombre"
+                type="text"
+                placeholder="Editorial, videoclip, pasarela, sesión..."
+                required
+                aria-describedby="error-proyecto_nombre"
+              >
+              <p class="field-error" id="error-proyecto_nombre" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="proyecto_descripcion">Descripción del proyecto <span aria-hidden="true">*</span></label>
+              <textarea
+                id="proyecto_descripcion"
+                name="proyecto_descripcion"
+                rows="3"
+                maxlength="1000"
+                placeholder="Cuéntanos brevemente en qué consistirá el uso de las prendas"
+                required
+                aria-describedby="error-proyecto_descripcion"
+              ></textarea>
+              <p class="field-error" id="error-proyecto_descripcion" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="fechas_solicitadas">Fechas en las que necesitas las prendas <span aria-hidden="true">*</span></label>
+              <input
+                id="fechas_solicitadas"
+                name="fechas_solicitadas"
+                type="text"
+                placeholder="Del 15 al 18 de enero"
+                required
+                aria-describedby="error-fechas_solicitadas"
+              >
+              <p class="field-error" id="error-fechas_solicitadas" aria-live="polite"></p>
+            </div>
           </div>
 
           <div class="honeypot" aria-hidden="true">
