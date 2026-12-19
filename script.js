@@ -7,6 +7,7 @@ const representationSelect = document.querySelector("#receptor_representacion");
 const representationCustom = document.querySelector("#representation-custom");
 const representationCompany = document.querySelector("#representation-company");
 const idType = document.querySelector("#receptor_id_tipo");
+const policiesCheckbox = document.querySelector("#acepto_politicas");
 const honeypot = document.querySelector("#website");
 const submitButton = document.querySelector("#submit-button");
 const formStatus = document.querySelector("#form-status");
@@ -118,6 +119,16 @@ function validateForm() {
     invalidFields.push(phoneInput);
   }
 
+  clearFieldError("acepto_politicas", policiesCheckbox);
+  if (!policiesCheckbox.checked) {
+    setFieldError(
+      "acepto_politicas",
+      "Debes aceptar las políticas de depósito, puntualidad y cancelación para continuar.",
+      policiesCheckbox
+    );
+    invalidFields.push(policiesCheckbox);
+  }
+
   if (invalidFields.length > 0) {
     invalidFields[0].focus();
     return false;
@@ -138,6 +149,7 @@ function createPayload() {
     receptor_telefono: document.querySelector("#receptor_telefono").value.replace(/\D/g, ""),
     fecha_envio: new Date().toISOString(),
     action: "submit",
+    acepto_politicas: policiesCheckbox.checked,
   };
 }
 
@@ -150,6 +162,11 @@ function showConfirmation() {
 
 personType.addEventListener("change", updateRepresentationFields);
 representationSelect.addEventListener("change", updateRepresentationFields);
+policiesCheckbox.addEventListener("change", () => {
+  if (policiesCheckbox.checked) {
+    clearFieldError("acepto_politicas", policiesCheckbox);
+  }
+});
 
 form.addEventListener("input", (event) => {
   const field = event.target;

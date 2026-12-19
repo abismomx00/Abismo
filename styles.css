@@ -180,6 +180,94 @@ button:focus-visible {
   line-height: 1.6;
 }
 
+.policies-box {
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  background: #f1efe9;
+}
+
+.policies-box .policies-title {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.policies-intro {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.policies-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.policies-list strong {
+  font-weight: 600;
+}
+
+.policies-consent {
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.policies-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.policies-checkbox-row input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.policies-checkbox-row input[type="checkbox"][aria-invalid="true"] {
+  outline: 1.5px solid var(--error);
+  outline-offset: 2px;
+}
+
+.policies-checkbox-row input[type="checkbox"]:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.policies-checkbox-row label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.policies-consent .field-error {
+  margin: 8px 0 0;
+}
+
+.policies-consent .field-error:empty {
+  display: none;
+}
+
 .form-status {
   margin: -13px 0 0;
   color: var(--error);
@@ -282,6 +370,10 @@ button:focus-visible {
 
   form {
     gap: 25px;
+  }
+
+  .policies-box {
+    padding: 22px 24px;
   }
 }
 
